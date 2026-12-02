@@ -1,9 +1,6 @@
 const masthead = document.querySelector('.masthead');
-const progress = document.querySelector('.reading-progress');
-const menu = document.querySelector('.contents-menu');
-const sectionLabel = document.querySelector('.reading-section');
-const menuToggle = menu.querySelector('summary');
-const links = [...menu.querySelectorAll('a')];
+const progress = document.querySelector('.section-progress progress');
+const links = [...document.querySelectorAll('.section-progress a')];
 const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
 
 let frame = 0;
@@ -12,21 +9,35 @@ let activeIndex = -1;
 function updateReadingPosition() {
   frame = 0;
   const page = document.scrollingElement;
-  const scrollRange = page.scrollHeight - page.clientHeight;
-  const readingLine = masthead.getBoundingClientRect().bottom + 30;
-  let currentIndex = 0;
+  const scrollRange = Math.max(0, page.scrollHeight - page.clientHeight);
+  const scrollPosition = Math.min(scrollRange, Math.max(0, page.scrollTop));
+  const readingLine = masthead.getBoundingClientRect().bottom + 22;
 
-  for (let index = 1; index < sections.length; index += 1) {
-    if (sections[index].getBoundingClientRect().top > readingLine) break;
-    currentIndex = index;
-  }
+  // The line advances between navigation markers at the pace of each section.
+  const sectionStops = sections.map((section, index) => index === 0 ? 0 : Math.min(
+    scrollRange,
+    Math.max(0, scrollPosition + section.getBoundingClientRect().top - readingLine),
+  ));
+  const currentIndex = sectionStops.findLastIndex((stop) => stop <= scrollPosition);
+  const segmentStart = sectionStops[currentIndex];
+  const segmentEnd = sectionStops[currentIndex + 1] ?? scrollRange;
+  const fraction = segmentEnd === segmentStart ? 1 : (scrollPosition - segmentStart) / (segmentEnd - segmentStart);
 
-  progress.value = scrollRange > 0 ? Math.min(100, Math.max(0, 100 * page.scrollTop / scrollRange)) : 100;
+  const track = progress.getBoundingClientRect();
+  const markerPosition = (link) => {
+    const marker = link.getBoundingClientRect();
+    return marker.left + marker.width / 2;
+  };
+  const from = markerPosition(links[currentIndex]);
+  const to = links[currentIndex + 1] ? markerPosition(links[currentIndex + 1]) : track.right;
+  const position = from + (to - from) * fraction;
+  progress.value = track.width ? Math.min(100, Math.max(0, 100 * (position - track.left) / track.width)) : 0;
+  progress.setAttribute('aria-valuetext', `${scrollRange ? Math.round(100 * scrollPosition / scrollRange) : 100}% read`);
 
   if (currentIndex !== activeIndex) {
-    links[activeIndex]?.removeAttribute('aria-current');
+    if (activeIndex === -1) document.querySelector('.section-progress [aria-current]')?.removeAttribute('aria-current');
+    else links[activeIndex].removeAttribute('aria-current');
     links[currentIndex].setAttribute('aria-current', 'location');
-    sectionLabel.textContent = links[currentIndex].textContent;
     activeIndex = currentIndex;
   }
 }
@@ -41,14 +52,4 @@ window.addEventListener('scroll', scheduleUpdate, { passive: true });
 window.addEventListener('resize', scheduleUpdate);
 window.addEventListener('pageshow', scheduleUpdate);
 window.addEventListener('hashchange', scheduleUpdate);
-
-menu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) menu.open = false;
-});
-
-menu.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.open) {
-    menu.open = false;
-    menuToggle.focus();
-  }
-});
+document.fonts?.ready.then(scheduleUpdate);
