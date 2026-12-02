@@ -76,9 +76,18 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 }
 
 .article-heading {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
   width: min(100% - 3rem, 58rem);
   margin-inline: auto;
   padding-block: 2rem 1.125rem;
+}
+
+.article-heading .article-byline {
+  margin: 0 0 .45rem;
+  color: #dedbe0;
+  font-size: .8125rem;
+  font-weight: 600;
 }
 
 .article-header h1 {
@@ -90,6 +99,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 }
 
 .article-header-meta {
+  contain: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
