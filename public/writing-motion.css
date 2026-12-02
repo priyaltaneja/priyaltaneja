@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .page-transition.is-entering-writing.is-visible .reflective-article-shell,
+  .standalone-writing .reading-layout {
+    animation: writing-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes writing-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

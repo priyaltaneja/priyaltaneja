@@ -10,6 +10,19 @@ const getLastUpdated = () => {
   }
 };
 
+const serveStandaloneArticle = (server) => {
+  server.middlewares.use((request, _response, next) => {
+    if (request.url) {
+      // Serve the directory index before Vite's SPA fallback handles the URL.
+      request.url = request.url.replace(
+        /^\/startup-reflection\/?(?=\?|$)/,
+        '/startup-reflection/index.html',
+      );
+    }
+    next();
+  });
+};
+
 export default defineConfig({
   optimizeDeps: {
     esbuildOptions: {
@@ -20,6 +33,11 @@ export default defineConfig({
     __LAST_UPDATED__: JSON.stringify(getLastUpdated()),
   },
   plugins: [
+    {
+      name: 'serve-standalone-article',
+      configureServer: serveStandaloneArticle,
+      configurePreviewServer: serveStandaloneArticle,
+    },
     {
       name: 'treat-src-js-as-jsx',
       enforce: 'pre',
