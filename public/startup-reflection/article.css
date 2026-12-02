@@ -116,6 +116,14 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 }
 
 .prose p { margin-block: 0 1.05em; }
+.question-shift {
+  margin-block: 1.1em 1.25em;
+  padding: .15em 0 .15em 1em;
+  border-inline-start: 2px solid #77717b;
+  color: #fff;
+}
+.prose .question-shift p { margin-block: 0; }
+.prose .question-shift p + p { margin-block-start: .45em; }
 .prose strong { font-weight: 600; }
 .prose section ul { margin-block: 0 1.15em; padding-left: 1.25em; }
 .prose li { padding-left: .14em; }

@@ -68,9 +68,11 @@
         <h3>2) Constraints are inputs, and some of them can move.</h3>
         <p>Most of my engineering education has trained me to optimize within predefined constraints. Real-world problems are somewhat different, where the constraints themselves are part of the solution space.</p>
         <p>One of my earliest challenges with outbound voice calls was determining when the agent should start speaking. The technical signal indicating an established audio connection varied across devices and couldn&#x27;t reliably tell us whether someone had actually picked up. At first, I treated this purely as a technical limitation, but somewhere along the way, the question shifted from:</p>
-        <p>How do I accurately detect when the call connects?</p>
-        <p>to:</p>
-        <p>How do I know when a human is ready to speak?</p>
+        <div class="question-shift">
+          <p>How do I accurately detect when the call connects?</p>
+          <p>to:</p>
+          <p>How do I know when a human is ready to speak?</p>
+        </div>
         <p>The latter opened up an entirely different set of possibilities, including using human behaviour itself as a deciding signal.</p>
         <figure>
           <a href="/startup-reflection/outbound-calls-dark.png" target="_blank" rel="noopener" aria-label="Open full-size diagram in a new tab. A connection event can mean voicemail, silence, or a human answer. A human response is a better signal for assessing readiness to speak.">
