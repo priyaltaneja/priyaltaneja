@@ -31,6 +31,11 @@ const PROJECTS = [
 
 const WRITING = [
   {
+    title: '1 year at a startup changed how I solve problems',
+    href: '/startup-reflection/',
+    openInNewTab: true,
+  },
+  {
     title: 'Under the Hood [The Collective NYC]',
     href: 'https://thecollectivecommunity.substack.com/',
   },
