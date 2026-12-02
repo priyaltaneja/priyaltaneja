@@ -120,7 +120,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .prose section ul { margin-block: 0 1.15em; padding-left: 1.25em; }
 .prose li { padding-left: .14em; }
 .prose li + li { margin-top: .3em; }
-.prose li::marker { color: var(--accent); }
+.prose li::marker { color: #fff; }
 
 .prose figure {
   width: min(100%, 33rem);
