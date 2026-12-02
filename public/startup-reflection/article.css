@@ -3,7 +3,7 @@
   --paper: #000;
   --ink: #e8e3eb;
   --heading: #f5eff7;
-  --accent: #efd48b;
+  --accent: #d4aedc;
   --line: #332b38;
   --body: "Manrope", system-ui, sans-serif;
   --sans: var(--body);
@@ -22,6 +22,23 @@ a { color: var(--accent); text-underline-offset: .25em; }
 a:hover { color: var(--heading); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: #714e77; color: white; }
+
+.article-external-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .2em;
+  white-space: nowrap;
+}
+
+.article-external-link svg {
+  width: .75em;
+  height: .75em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .skip-link {
   position: fixed;
