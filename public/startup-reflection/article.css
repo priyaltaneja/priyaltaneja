@@ -78,7 +78,42 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .article-heading {
   width: min(100% - 3rem, 58rem);
   margin-inline: auto;
-  padding-block: 2rem 1.9rem;
+  padding-block: 5rem 1.9rem;
+}
+
+.article-platforms {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: max(1.25rem, calc((100% - 58rem) / 2));
+  display: flex;
+  gap: .5rem;
+}
+
+.article-platforms a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #0009;
+  color: #fff;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.article-platforms a:hover {
+  border-color: #fffa;
+  background: #000d;
+}
+
+.article-platforms svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-platforms a { transition: none; }
 }
 
 .article-header h1 {
