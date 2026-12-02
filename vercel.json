@@ -3,6 +3,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/startup-reflection",
+      "destination": "/startup-reflection/index.html"
+    },
+    {
+      "source": "/startup-reflection/",
+      "destination": "/startup-reflection/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
